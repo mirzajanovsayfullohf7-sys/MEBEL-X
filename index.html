@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <title>Document</title>
+</head>
+<body>
+
+ 
+<div id="auth-screen" class="auth-overlay">
+    <div class="auth-bg"></div>
+
+    <div class="auth-container">
+
+        <div class="brand-logo">
+            <i class="fa-solid fa-couch logo-icon"></i>
+            <h1>MebelAR</h1>
+            <p>Sizning orzular uyingiz uchun</p>
+        </div>
+
+        <form id="login-form" class="auth-card">
+            <h2>Xush kelibsiz!</h2>
+
+            <p class="form-subtitle">
+                MebelAR do'koniga kirish uchun ma'lumotlaringizni kiriting
+            </p>
+
+            <div class="input-group">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" id="firstname"
+                       placeholder="Ismingiz" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-users"></i>
+                <input type="text" id="lastname"
+                       placeholder="Familiyangiz" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" id="email"
+                       placeholder="Email manzilingiz" required>
+            </div>
+
+            <button type="submit" class="btn-submit">
+                Davom etish
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+            <div class="divider"><span>yoki</span></div>
+
+            <div class="social-login">
+                <button type="button" class="social-btn google"
+                        onclick="socialMessage('Google')">
+                    <i class="fa-brands fa-google"></i>
+                </button>
+
+                <button type="button" class="social-btn telegram"
+                        onclick="socialMessage('Telegram')">
+                    <i class="fa-brands fa-telegram"></i>
+                </button>
+
+                <button type="button" class="social-btn apple"
+                        onclick="socialMessage('Apple')">
+                    <i class="fa-brands fa-apple"></i>
+                </button>
+            </div>
+        </form>
+
+        <div class="auth-footer">
+            <p>© 2026 MebelAR. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </div>
+</div>
+
+
+ 
+
+<div id="main-store" class="store-hidden">
+
+
+    <div class="top-bar">
+
+        <span class="delivery-text">
+            <i class="fa-solid fa-truck"></i>
+            Butun Qirgiziston bo'ylab yetkazib beramiz!
+        </span>
+
+        <div class="top-contacts">
+
+            <a href="tel:+996XXXXXXXXX">
+                <i class="fa-solid fa-phone"></i> Telefon
+            </a>
+
+            <a href="#contact">Biz bilan bog'lanish</a>
+
+            <div class="top-socials">
+                <a href="https://t.me/USERNAME"
+                   target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-telegram"></i>
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+
+
+    <header class="main-header">
+
+        <div class="header-container">
+
+            <div class="store-logo">
+                <i class="fa-solid fa-house-chimney"></i>
+
+                <div>
+                    <h2>MebelAR</h2>
+                    <p>Uyingiz uchun eng yaxshi tanlov</p>
+                </div>
+            </div>
+
+            <button class="burger-menu"
+                    id="burger-toggle"
+                    type="button"
+                    aria-label="Menyuni ochish"
+                    aria-expanded="false">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+            <nav class="nav-menu" id="nav-links">
+
+                <a href="#home" class="active">Bosh sahifa</a>
+
+                <div class="dropdown">
+
+                    <a href="#products">
+                        Mahsulotlar
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </a>
+
+                    <div class="dropdown-content">
+
+                        <a href="#products"
+                           onclick="filterCategory('divan')">
+                            Divanlar
+                        </a>
+
+                        <a href="#products"
+                           onclick="filterCategory('Mahsulotlar')">
+                             Mahsulotlar
+                        </a>
+
+                        <a href="#products"
+                           onclick="filterCategory('Mahsulotlar')">
+                             Mahsulotlar
+                        </a>
+
+                        <a href="#products"
+                           onclick="filterCategory('Mahsulotlar')">
+                            Mahsulotlar
+                        </a>
+
+                        <a href="#products"
+                           onclick="filterCategory('Mahsulotlar')">
+                             Mahsulotlar
+                        </a>
+
+                    </div>
+                </div>
+
+                <a href="#aksiya">Aksiya</a>
+                <a href="#about">Biz haqimizda</a>
+                <a href="#contact">Kontakt</a>
+
+            </nav>
+
+
+
+            <div class="header-actions">
+
+                <div class="search-box">
+
+                    <input type="text"
+                           id="search-input"
+                           placeholder="Qidiruv...">
+
+                    <button type="button"
+                            onclick="searchProduct()">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+
+                </div>
+
+                <button class="action-btn"
+                        onclick="showFavorites()"
+                        aria-label="Sevimlilar">
+
+                    <i class="fa-regular fa-heart"></i>
+
+                </button>
+
+                <button class="action-btn cart-btn"
+                        onclick="toggleCart()"
+                        aria-label="Savatcha">
+
+                    <i class="fa-solid fa-basket-shopping"></i>
+
+                    <span class="cart-count" id="cart-counter">0</span>
+
+                </button>
+
+            </div>
+
+        </div>
+    </header>
+
+
+   
+
+    <section class="hero-section" id="home">
+
+        <div class="hero-container">
+
+            <div class="hero-content">
+
+                <h1>
+                    Zamonaviy Mebellar
+                    <br>
+                    <span>Baxtli Uy Garovi!</span>
+                </h1>
+
+                <p>Sifat, qulaylik va go'zallik bir joyda!</p>
+
+                <button class="btn-shop"
+                        onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+
+                    Xarid qilish
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+            </div>
+
+            <div class="hero-img-box">
+
+                <img src="./img/divany.webp"
+                     alt="Zamonaviy divan">
+
+            </div>
+
+        </div>
+    </section>
+
+
+
+    <section class="categories-section" id="categories">
+
+        <div class="section-title">
+            <h2>Mebellarimiz</h2>
+        </div>
+
+        <div class="categories-grid">
+
+            <div class="category-card"
+                 onclick="filterCategory('divan')">
+
+                <img src="./img/images (10).jpg" alt="Divanlar">
+                <span>Mahsulotlar</span>
+
+            </div>
+
+            <div class="category-card"
+                 onclick="filterCategory('kreslo')">
+
+                <img src="./img/images (11).jpg" alt="Kreslolar">
+                <span>Mahsulotlar</span>
+
+            </div>
+
+            <div class="category-card"
+                 onclick="filterCategory('karavot')">
+
+                <img src="./img/images (12).jpg" alt="Karavotlar">
+                <span>Mahsulotlar</span>
+
+            </div>
+
+            <div class="category-card"
+                 onclick="filterCategory('shkaf')">
+
+                <img src="./img/images (13).jpg" alt="Shkaflar">
+                <span>Mahsulotlar</span>
+
+            </div>
+
+        </div>
+    </section>
+
+
+
+
+
+
+
+ 
+
+    <section class="products-section" id="products">
+
+        <div class="section-header-flex">
+
+            <h2 id="products-heading">
+                Mashhur Mahsulotlar
+            </h2>
+
+            <button class="view-all-btn" onclick="resetFilter()">
+                Barchasini ko'rish →
+            </button>
+
+        </div>
+
+        <div class="products-grid" id="products-grid">
+
+            <div class="product-card" data-category="divan">
+
+                <img src="./img/divany.webp" alt="Zamonaviy divan">
+
+                <h3>Zamonaviy divan</h3>
+
+                <p class="product-price">35 000 сом</p>
+
+                <button type="button"
+                        onclick="addToCart(1)">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    Savatchaga qo'shish
+                </button>
+
+            </div>
+
+
+            
+
+            <div class="product-card" data-category="divan">
+
+                <img src="./img/images (10).jpg"
+                     alt="Burchak divan">
+
+                <h3>Burchak divan</h3>
+
+                <p class="product-price">4800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 000 сом</p>
+
+                <button type="button"
+                        onclick="addToCart(2)">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    Savatchaga qo'shish
+                </button>
+
+            </div>
+
+
+           
+
+            <div class="product-card" data-category="kreslo">
+
+                <img src="./img/images (11).jpg"
+                     alt="Zamonaviy kreslo">
+
+                <h3>Zamonaviy kreslo</h3>
+
+                <p class="product-price">12 000 сом</p>
+
+                <button type="button"
+                        onclick="addToCart(3)">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    Savatchaga qo'shish
+                </button>
+
+            </div>
+
+
+           
+
+            <div class="product-card" data-category="karavot">
+
+                <img src="./img/images (12).jpg"
+                     alt="Yumshoq karavot">
+
+                <h3>Yumshoq karavot</h3>
+
+                <p class="product-price">28 000 сом</p>
+
+                <button type="button"
+                        onclick="addToCart(4)">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    Savatchaga qo'shish
+                </button>
+
+            </div>
+
+
+            
+
+            <div class="product-card" data-category="shkaf">
+
+                <img src="./img/images (13).jpg"
+                     alt="Zamonaviy shkaf">
+
+                <h3>Zamonaviy shkaf</h3>
+
+                <p class="product-price">25 000 сом</p>
+
+                <button type="button"
+                        onclick="addToCart(5)">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    Savatchaga qo'shish
+                </button>
+
+            </div>
+
+        </div>
+
+        <p id="no-products" class="empty-msg" hidden>
+            Mahsulot topilmadi.
+        </p>
+
+    </section>
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <section class="about-section" id="about">
+
+        <h2>Biz haqimizda</h2>
+
+        <p>
+            MebelAR — uyingiz uchun sifatli, zamonaviy
+            va qulay mebellar taklif qiluvchi do'kon.
+            Biz sizga eng yaxshi mahsulotlarni taqdim etamiz.
+        </p>
+
+    </section>
+
+
+    
+    <footer class="fixed-site-footer">
+
+        <div class="fixed-footer-container">
+
+            <div class="fixed-footer-column">
+
+                <div class="fixed-footer-logo">
+
+                    <i class="fa-solid fa-house-chimney"></i>
+
+                    <div class="fixed-logo-text">
+                        <h2>MebelAR</h2>
+                        <p>Uyingiz uchun eng yaxshi tanlov</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="fixed-footer-column">
+
+                <h3>Menyu</h3>
+
+                <ul>
+                    <li><a href="#home">Bosh sahifa</a></li>
+                    <li><a href="#products">Mahsulotlar</a></li>
+                    <li><a href="#aksiya">Aksiya</a></li>
+                    <li><a href="#about">Biz haqimizda</a></li>
+                    <li><a href="#contact">Kontakt</a></li>
+                </ul>
+
+            </div>
+
+
+            <div class="fixed-footer-column" id="contact">
+
+                <h3>Biz bilan bog'lanish</h3>
+
+                <ul class="fixed-contact-list">
+
+                    <li>
+                        <a href="tel:+996XXXXXXXXX">
+                            <i class="fa-solid fa-phone"></i>
+                            Telefon raqam
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="mailto:info@mebelar.uz">
+                            <i class="fa-solid fa-envelope"></i>
+                            info@mebelar.uz
+                        </a>
+                    </li>
+
+                    <li>
+                        <span>
+                            <i class="fa-solid fa-location-dot"></i>
+                            Qirg'iziston, Bishkek
+                        </span>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            
+
+            <div class="fixed-social-row">
+
+                <a href="https://t.me/USERNAME"
+                   class="f-icon-tg"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <i class="fa-brands fa-telegram"></i>
+                </a>
+
+                <a href="https://instagram.com/USERNAME"
+                   class="f-icon-insta"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="https://youtube.com/@USERNAME"
+                   class="f-icon-yt"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+
+                <a href="https://facebook.com/USERNAME"
+                   class="f-icon-fb"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+
+            </div>
+
+        </div>
+    </footer>
+
+
+   
+
+    <div class="modal-overlay" id="cart-modal">
+
+        <div class="cart-modal">
+
+            <div class="cart-header">
+
+                <h3>
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    Savatchangiz
+                </h3>
+
+                <button class="close-cart"
+                        onclick="toggleCart()">×</button>
+
+            </div>
+
+            <div class="cart-items-list"
+                 id="cart-items-list"></div>
+
+            <div class="cart-total-box">
+
+                <h4>
+                    Umumiy summa:
+                    <span id="cart-total-price">0 сом</span>
+                </h4>
+
+                <div id="sofa-summary"></div>
+
+                <button class="btn-checkout"
+                        id="checkout-button"
+                        onclick="openCheckout()">
+
+                    Buyurtma berish
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+
+
+    
+
+    <div class="modal-overlay" id="checkout-modal">
+
+        <div class="checkout-modal">
+
+            <div class="cart-header">
+
+                <h3>Buyurtmani rasmiylashtirish</h3>
+
+                <button class="close-cart"
+                        onclick="closeCheckout()">×</button>
+
+            </div>
+
+            <form id="checkout-form">
+
+                <label for="customer-name">Ismingiz</label>
+
+                <input type="text"
+                       id="customer-name"
+                       placeholder="Ismingizni kiriting"
+                       required>
+
+
+                <label for="customer-phone">
+                    Telefon raqamingiz
+                </label>
+
+                <input type="tel"
+                       id="customer-phone"
+                       placeholder="+996..."
+                       required>
+
+
+                <label for="customer-address">
+                    Manzilingiz
+                </label>
+
+                <textarea id="customer-address"
+                          placeholder="Yetkazib berish manzili"
+                          required></textarea>
+
+
+                <div class="checkout-total">
+                    Jami:
+                    <strong id="checkout-total-price">
+                        0 сом
+                    </strong>
+                </div>
+
+
+                <button type="submit" class="btn-checkout">
+                    Buyurtmani tasdiqlash
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+
+
+<script src="./script.js"></script>
+
+</body>
+</html>
