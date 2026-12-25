@@ -1,543 +1,475 @@
+
+"use strict";
+
+// ========================================
+// MEBELAR — MAHSULOTLAR KATALOGI
+// ========================================
+
 const productsData = [
-    { id: 1, name: "Burchakli shinam divan", category: "divan", price: 50000, oldPrice: 90000, rating: 4.8, reviews: 124, image: "./img/Без названия.jpg", badge: "-20%" },
-    { id: 2, name: "Ikki kishilik shohona karavot", category: "karavot", price: 40000, rating: 4.9, reviews: 78, image: "./img/Диван-Алигатор.png", badge: "Yangi" },
-    { id: 3, name: "Oshxona stoli (Yog'ochli)", category: "stol", price: 30000, oldPrice: 80000, rating: 4.7, reviews: 45, image: "./img/Диван-Канышай-4.jpg", badge: "-15%" },
-    { id: 4, name: "Keng sig'imli Shkaf", category: "shkaf", price: 70000, rating: 4.6, reviews: 92, image: "./img/Диван-угловой-Фаиза-3.jpg", badge: "Yangi" },
-    { id: 5, name: "Yumshoq Loft Kreslo", category: "kreslo", price: 20000, oldPrice: 50000, rating: 4.9, reviews: 34, image: "./img/Диван-угловой-Эдгар-2.jpg" },
-    { id: 6, name: "Zamonaviy TV stend", category: "tv", price: 40000, rating: 4.5, reviews: 19, image: "./img/images (15).jpg" },
-    { id: 7, name: "Ergonomik Ofis stuli", category: "ofis", price: 50000, oldPrice: 59000, rating: 4.7, reviews: 88, image: "./img/images (16).jpg", badge: "Ommabop" },
-    { id: 8, name: "Premium Klass Divan", category: "divan", price: 45000, rating: 5.0, reviews: 61, image: "./img/images (17).jpg", badge: "Yangi" },
-    { id: 9, name: "Klassik ovqatlanish stoli", category: "stol", price: 45000, oldPrice: 50000, rating: 4.4, reviews: 29, image: "./img/images (18).jpg" },
-    { id: 10, name: "Minimalist Kitob javoni", category: "shkaf", price: 50000, rating: 4.6, reviews: 41, image: "./img/images (19).jpg" },
-    { id: 11, name: "Bar stuli (Baland)", category: "stul", price: 45000, oldPrice: 50000, rating: 4.3, reviews: 14, image: "./img/images (20).jpg", badge: "-18%" },
-    { id: 12, name: "Skandinavcha bir kishilik karavot", category: "karavot", price: 34000, rating: 4.7, reviews: 53, image: "./img/images (21).jpg" },
-    
+  // 12 TA DIVAN
+  {
+    id: 1, name: "Royal Gold Divan", category: "divan",
+    price: 45000, image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=700"
+  },
+  {
+    id: 2, name: "Luxury Corner Divan", category: "divan",
+    price: 58000, image: "https://images.unsplash.com/photo-1550254478-ead40cc54513?w=700"
+  },
+  {
+    id: 3, name: "Modern Comfort Divan", category: "divan",
+    price: 42000, image: "https://images.unsplash.com/photo-1550254478-0bbedf1b1d3?w=700"
+  },
+  {
+    id: 4, name: "Classic Brown Divan", category: "divan",
+    price: 39000, image: "https://images.unsplash.com/photo-1540574163026-643ea20ade25?w=700"
+  },
+  {
+    id: 5, name: "Premium Soft Divan", category: "divan",
+    price: 51000, image: "https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=700"
+  },
+  {
+    id: 6, name: "Elegant White Divan", category: "divan",
+    price: 47000, image: "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=700"
+  },
+  {
+    id: 7, name: "Family Comfort Divan", category: "divan",
+    price: 55000, image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=700"
+  },
+  {
+    id: 8, name: "Minimalist Divan", category: "divan",
+    price: 36000, image: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=700"
+  },
+  {
+    id: 9, name: "Diamond Luxury Divan", category: "divan",
+    price: 62000, image: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=700"
+  },
+  {
+    id: 10, name: "Soft Velvet Divan", category: "divan",
+    price: 49000, image: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=700"
+  },
+  {
+    id: 11, name: "Modern L-Shape Divan", category: "divan",
+    price: 65000, image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=700"
+  },
+  {
+    id: 12, name: "Golden Home Divan", category: "divan",
+    price: 53000, image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=700"
+  },
+
+  // 12 TA SHKAF
+  {
+    id: 13, name: "Royal Gold Shkaf", category: "shkaf",
+    price: 48000, image: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=700"
+  },
+  {
+    id: 14, name: "Modern White Shkaf", category: "shkaf",
+    price: 42000, image: "https://images.unsplash.com/photo-1594620302200-9a762244a156?w=700"
+  },
+  {
+    id: 15, name: "Classic Wood Shkaf", category: "shkaf",
+    price: 39000, image: "https://images.unsplash.com/photo-1591129841117-3adfd313e34f?w=700"
+  },
+  {
+    id: 16, name: "Luxury Mirror Shkaf", category: "shkaf",
+    price: 57000, image: "https://images.unsplash.com/photo-1600210491369-e753d80a41f3?w=700"
+  },
+  {
+    id: 17, name: "Premium Bedroom Shkaf", category: "shkaf",
+    price: 61000, image: "https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?w=700"
+  },
+  {
+    id: 18, name: "Minimal Shkaf", category: "shkaf",
+    price: 35000, image: "https://images.unsplash.com/photo-1618220179428-22790b461013?w=700"
+  },
+  {
+    id: 19, name: "Big Family Shkaf", category: "shkaf",
+    price: 68000, image: "https://images.unsplash.com/photo-1615874694520-474822394e73?w=700"
+  },
+  {
+    id: 20, name: "Elegant Black Shkaf", category: "shkaf",
+    price: 52000, image: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=700"
+  },
+  {
+    id: 21, name: "Classic Luxury Shkaf", category: "shkaf",
+    price: 59000, image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=700"
+  },
+  {
+    id: 22, name: "Sliding Door Shkaf", category: "shkaf",
+    price: 63000, image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=700"
+  },
+  {
+    id: 23, name: "Golden Style Shkaf", category: "shkaf",
+    price: 55000, image: "https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?w=700"
+  },
+  {
+    id: 24, name: "Premium Oak Shkaf", category: "shkaf",
+    price: 46000, image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=700"
+  }
 ];
 
-let cart = [];
-let favorites = [];
+// ========================================
+// SAQLASH
+// ========================================
+
+function readStorage(key, fallback) {
+  try {
+    const data = JSON.parse(localStorage.getItem(key));
+    return data ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+let cart = readStorage("mebelCart", []);
+let favorites = readStorage("mebelFavorites", []);
 let currentCategory = "all";
 let favoritesOnly = false;
 
-const divanIds = [1, 8, 15];
-
-const money = number =>
-    Number(number).toLocaleString("ru-RU") + " so'm";
-
 const productsGrid = document.getElementById("products-grid");
-const cartModal = document.getElementById("cart-modal");
-const checkoutModal = document.getElementById("checkout-modal");
-const cartCounter = document.getElementById("cart-counter");
-const cartItemsList = document.getElementById("cart-items-list");
-const cartTotalPrice = document.getElementById("cart-total-price");
-const sofaSummary = document.getElementById("sofa-summary");
-const checkoutTotalPrice = document.getElementById("checkout-total-price");
+const searchInput = document.getElementById("search-input");
 
-const loginForm = document.getElementById("login-form");
-
-if (loginForm) {
-    loginForm.addEventListener("submit", function(event) {
-        event.preventDefault();
-
-        const firstname = document.getElementById("firstname").value.trim();
-        const lastname = document.getElementById("lastname").value.trim();
-        const email = document.getElementById("email").value.trim();
-
-        if (!firstname || !lastname || !email) {
-            alert("Barcha maydonlarni to'ldiring!");
-            return;
-        }
-
-        const authScreen = document.getElementById("auth-screen");
-        const mainStore = document.getElementById("main-store");
-
-        authScreen.classList.add("auth-fadeout");
-
-        setTimeout(() => {
-            authScreen.style.display = "none";
-            mainStore.classList.remove("store-hidden");
-            mainStore.classList.add("store-visible");
-
-            renderProducts();
-            updateCartUI();
-
-            alert(`Xush kelibsiz, ${firstname} ${lastname}!`);
-        }, 400);
-    });
+function saveData() {
+  localStorage.setItem("mebelCart", JSON.stringify(cart));
+  localStorage.setItem("mebelFavorites", JSON.stringify(favorites));
 }
 
-function socialMessage(name) {
-    alert(name + " orqali kirish uchun maxsus avtorizatsiya tizimi ulanishi kerak.");
+function formatPrice(price) {
+  return new Intl.NumberFormat("ru-RU").format(price);
 }
+
+// ========================================
+// MAHSULOTLARNI CHIQARISH
+// ========================================
 
 function renderProducts() {
-    if (!productsGrid) return;
+  if (!productsGrid) return;
 
-    const searchInput = document.getElementById("search-input");
-    const query = searchInput ? searchInput.value.trim().toLowerCase() : "";
+  const searchText = searchInput
+    ? searchInput.value.trim().toLowerCase()
+    : "";
 
-    const filteredProducts = productsData.filter(product => {
-        const categoryMatch =
-            currentCategory === "all" ||
-            product.category === currentCategory;
+  let filtered = productsData.filter(product => {
+    const categoryMatch =
+      currentCategory === "all" ||
+      product.category === currentCategory;
 
-        const searchMatch = product.name.toLowerCase().includes(query);
-        const favoriteMatch = !favoritesOnly || favorites.includes(product.id);
+    const searchMatch =
+      product.name.toLowerCase().includes(searchText);
 
-        return categoryMatch && searchMatch && favoriteMatch;
-    });
+    const favoriteMatch =
+      !favoritesOnly || favorites.includes(product.id);
 
-    productsGrid.innerHTML = "";
+    return categoryMatch && searchMatch && favoriteMatch;
+  });
 
-    const noProducts = document.getElementById("no-products");
+  productsGrid.innerHTML = "";
 
-    if (noProducts) {
-        noProducts.hidden = filteredProducts.length !== 0;
-    }
+  filtered.forEach(product => {
+    const isFavorite = favorites.includes(product.id);
 
-    filteredProducts.forEach(product => {
-        const isFavorite = favorites.includes(product.id);
-        const card = document.createElement("div");
+    const card = document.createElement("article");
+    card.className = "product-card";
 
-        card.className = "product-card";
+    card.innerHTML = `
+      <div class="product-image">
+        <img
+          src="${product.image}"
+          alt="${product.name}"
+          loading="lazy"
+          onerror="this.src='https://placehold.co/600x400/151515/d4af37?text=MebelAR'"
+        >
+        <button class="favorite-btn ${isFavorite ? "selected" : ""}"
+                data-favorite="${product.id}"
+                aria-label="Sevimlilarga qo‘shish">
+          <i class="${isFavorite ? "fa-solid" : "fa-regular"} fa-heart"></i>
+        </button>
+      </div>
 
-        if (product.id === 1) {
-            card.id = "aksiya";
-        }
+      <div class="product-info">
+        <p class="product-category">
+          ${product.category === "divan" ? "DIVAN" : "SHKAF"}
+        </p>
+        <h3>${product.name}</h3>
+        <p class="product-price">${formatPrice(product.price)} сом</p>
+        <button class="add-cart-btn" data-add="${product.id}">
+          <i class="fa-solid fa-cart-plus"></i>
+          Savatchaga qo‘shish
+        </button>
+      </div>
+    `;
 
-        card.innerHTML = `
-            ${
-                product.badge
-                ? `<div class="product-badge ${product.badge === "Yangi" ? "new" : ""}">${product.badge}</div>`
-                : ""
-            }
+    productsGrid.appendChild(card);
+  });
 
-            <button class="fav-btn ${isFavorite ? "active" : ""}"
-                    onclick="toggleFav(${product.id})"
-                    aria-label="Sevimlilarga qo'shish">
-                <i class="${isFavorite ? "fa-solid" : "fa-regular"} fa-heart"></i>
-            </button>
-
-            <div class="product-img-box">
-                <img src="${product.image}"
-                     alt="${product.name}"
-                     loading="lazy"
-                     onerror="this.style.opacity='0.2'">
-            </div>
-
-            <div class="product-body">
-                <h3 class="product-title">${product.name}</h3>
-
-                <div class="product-rating">
-                    <i class="fa-solid fa-star"></i>
-                    ${product.rating}
-                    <span>(${product.reviews} sharh)</span>
-                </div>
-
-                <div class="product-footer-price">
-                    <div class="price-box">
-                        ${
-                            product.oldPrice
-                            ? `<span class="old-price">${money(product.oldPrice)}</span>`
-                            : ""
-                        }
-                        <span class="current-price">${money(product.price)}</span>
-                    </div>
-
-                    <button class="btn-add-cart"
-                            onclick="addToCart(${product.id})"
-                            aria-label="Savatchaga qo'shish">
-                        <i class="fa-solid fa-basket-shopping"></i>
-                    </button>
-                </div>
-            </div>
-        `;
-
-        productsGrid.appendChild(card);
-    });
-
-    const heading = document.getElementById("products-heading");
-
-    if (heading) {
-        if (favoritesOnly) {
-            heading.textContent = "Sevimli mahsulotlar";
-        } else if (currentCategory !== "all") {
-            heading.textContent = "Tanlangan kategoriya";
-        } else {
-            heading.textContent = "Mashhur Mahsulotlar";
-        }
-    }
+  const noProducts = document.getElementById("no-products");
+  if (noProducts) {
+    noProducts.hidden = filtered.length !== 0;
+  }
 }
 
-function filterCategory(categoryName) {
-    currentCategory = categoryName;
+// ========================================
+// KATEGORIYA FILTRI
+// ========================================
+
+document.querySelectorAll("[data-category]").forEach(button => {
+  button.addEventListener("click", () => {
+    currentCategory = button.dataset.category;
     favoritesOnly = false;
 
-    const searchInput = document.getElementById("search-input");
-
-    if (searchInput) searchInput.value = "";
-
-    renderProducts();
-
-    document.getElementById("products")?.scrollIntoView({
-        behavior: "smooth"
-    });
-}
-
-function resetFilter() {
-    currentCategory = "all";
-    favoritesOnly = false;
-
-    const searchInput = document.getElementById("search-input");
-
-    if (searchInput) searchInput.value = "";
-
-    renderProducts();
-}
-
-function searchProduct() {
-    currentCategory = "all";
-    favoritesOnly = false;
-
-    renderProducts();
-
-    document.getElementById("products")?.scrollIntoView({
-        behavior: "smooth"
-    });
-}
-
-const searchInputField = document.getElementById("search-input");
-
-if (searchInputField) {
-    searchInputField.addEventListener("input", function() {
-        currentCategory = "all";
-        favoritesOnly = false;
-        renderProducts();
+    document.querySelectorAll("[data-category]").forEach(item => {
+      item.classList.remove("active");
     });
 
-    searchInputField.addEventListener("keydown", function(event) {
-        if (event.key === "Enter") {
-            searchProduct();
-        }
-    });
+    button.classList.add("active");
+    renderProducts();
+  });
+});
+
+// ========================================
+// QIDIRUV
+// ========================================
+
+if (searchInput) {
+  searchInput.addEventListener("input", renderProducts);
 }
 
-function toggleFav(productId) {
-    if (favorites.includes(productId)) {
-        favorites = favorites.filter(id => id !== productId);
-    } else {
-        favorites.push(productId);
-    }
+// ========================================
+// SEVIMLILAR VA SAVATCHA
+// ========================================
 
-    renderProducts();
+productsGrid.addEventListener("click", event => {
+  const addButton = event.target.closest("[data-add]");
+  const favoriteButton = event.target.closest("[data-favorite]");
+
+  if (addButton) {
+    addToCart(Number(addButton.dataset.add));
+  }
+
+  if (favoriteButton) {
+    toggleFavorite(Number(favoriteButton.dataset.favorite));
+  }
+});
+
+function toggleFavorite(id) {
+  if (favorites.includes(id)) {
+    favorites = favorites.filter(item => item !== id);
+  } else {
+    favorites.push(id);
+  }
+
+  saveData();
+  renderProducts();
 }
 
 function showFavorites() {
-    favoritesOnly = true;
-    currentCategory = "all";
+  favoritesOnly = !favoritesOnly;
+  currentCategory = "all";
 
-    const searchInput = document.getElementById("search-input");
+  document.querySelectorAll("[data-category]").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.category === "all" && !favoritesOnly
+    );
+  });
 
-    if (searchInput) searchInput.value = "";
+  renderProducts();
+  document.getElementById("catalog").scrollIntoView({
+    behavior: "smooth"
+  });
+}
 
-    renderProducts();
+// ========================================
+// SAVATCHA
+// ========================================
 
-    document.getElementById("products")?.scrollIntoView({
-        behavior: "smooth"
+function addToCart(id) {
+  const product = productsData.find(item => item.id === id);
+  if (!product) return;
+
+  const existing = cart.find(item => item.id === id);
+
+  if (existing) {
+    existing.quantity += 1;
+  } else {
+    cart.push({
+      id: product.id,
+      quantity: 1
     });
+  }
+
+  saveData();
+  renderCart();
 }
 
-function addToCart(productId) {
-    const product = productsData.find(item => item.id === productId);
+function changeQuantity(id, amount) {
+  const item = cart.find(product => product.id === id);
+  if (!item) return;
 
-    if (!product) return;
+  item.quantity += amount;
 
-    const cartItem = cart.find(item => item.id === productId);
+  if (item.quantity <= 0) {
+    cart = cart.filter(product => product.id !== id);
+  }
 
-    if (cartItem) {
-        cartItem.quantity++;
-    } else {
-        cart.push({
-            id: product.id,
-            name: product.name,
-            price: product.price,
-            quantity: 1
-        });
-    }
-
-    updateCartUI();
-
-    if (cartCounter) {
-        cartCounter.style.transform = "scale(1.3)";
-
-        setTimeout(() => {
-            cartCounter.style.transform = "scale(1)";
-        }, 200);
-    }
+  saveData();
+  renderCart();
 }
 
-function changeQuantity(productId, amount) {
-    const item = cart.find(product => product.id === productId);
-
-    if (!item) return;
-
-    item.quantity += amount;
-
-    if (item.quantity <= 0) {
-        removeFromCart(productId);
-        return;
-    }
-
-    updateCartUI();
+function getCartTotal() {
+  return cart.reduce((total, item) => {
+    const product = productsData.find(p => p.id === item.id);
+    return total + (product ? product.price * item.quantity : 0);
+  }, 0);
 }
 
-function removeFromCart(productId) {
-    cart = cart.filter(item => item.id !== productId);
-    updateCartUI();
+function renderCart() {
+  const list = document.getElementById("cart-items-list");
+  const counter = document.getElementById("cart-counter");
+  const total = document.getElementById("cart-total-price");
+  const checkoutTotal = document.getElementById("checkout-total-price");
+
+  const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+  if (counter) counter.textContent = count;
+  if (total) total.textContent = formatPrice(getCartTotal());
+  if (checkoutTotal) {
+    checkoutTotal.textContent = formatPrice(getCartTotal());
+  }
+
+  if (!list) return;
+
+  if (cart.length === 0) {
+    list.innerHTML = "<p class='empty-msg'>Savatcha hozircha bo‘sh.</p>";
+    return;
+  }
+
+  list.innerHTML = cart.map(item => {
+    const product = productsData.find(p => p.id === item.id);
+    if (!product) return "";
+
+    return `
+      <div class="cart-item">
+        <img src="${product.image}" alt="${product.name}">
+        <div class="cart-item-info">
+          <h3>${product.name}</h3>
+          <p>${formatPrice(product.price)} сом</p>
+          <div class="quantity-controls">
+            <button data-minus="${product.id}">−</button>
+            <span>${item.quantity}</span>
+            <button data-plus="${product.id}">+</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
 }
 
-function calculateSofaSummary() {
-    const divanlar = cart.filter(item => divanIds.includes(item.id));
+document.getElementById("cart-items-list").addEventListener("click", event => {
+  const minus = event.target.closest("[data-minus]");
+  const plus = event.target.closest("[data-plus]");
 
-    const divanSoni = divanlar.reduce(
-        (sum, item) => sum + item.quantity,
-        0
-    );
-
-    const divanNarxi = divanlar.reduce(
-        (sum, item) => sum + item.price * item.quantity,
-        0
-    );
-
-    return {
-        count: divanSoni,
-        total: divanNarxi
-    };
-}
-
-function updateCartUI() {
-    if (!cartItemsList) return;
-
-    const totalQuantity = cart.reduce(
-        (sum, item) => sum + item.quantity,
-        0
-    );
-
-    const totalPrice = cart.reduce(
-        (sum, item) => sum + item.price * item.quantity,
-        0
-    );
-
-    if (cartCounter) cartCounter.textContent = totalQuantity;
-    if (cartTotalPrice) cartTotalPrice.textContent = money(totalPrice);
-
-    const sofa = calculateSofaSummary();
-
-    if (sofaSummary) {
-        sofaSummary.innerHTML = `
-            <div class="sofa-summary">
-                <h4>
-                    <i class="fa-solid fa-couch"></i>
-                    Divanlar hisoboti
-                </h4>
-                <p>Divanlar soni: <strong>${sofa.count} ta</strong></p>
-                <p>Divanlar narxi: <strong>${money(sofa.total)}</strong></p>
-            </div>
-        `;
-    }
-
-    if (cart.length === 0) {
-        cartItemsList.innerHTML = `
-            <p class="empty-msg">Savatchangiz hozircha bo'sh.</p>
-        `;
-        return;
-    }
-
-    cartItemsList.innerHTML = "";
-
-    cart.forEach(item => {
-        const row = document.createElement("div");
-        row.className = "cart-item";
-
-        row.innerHTML = `
-            <div class="cart-item-info">
-                <h4>${item.name}</h4>
-                <p>${money(item.price)} × ${item.quantity}</p>
-                <strong>${money(item.price * item.quantity)}</strong>
-            </div>
-
-            <div class="quantity-controls">
-                <button onclick="changeQuantity(${item.id}, -1)">−</button>
-                <strong>${item.quantity}</strong>
-                <button onclick="changeQuantity(${item.id}, 1)">+</button>
-                <button class="delete-btn"
-                        onclick="removeFromCart(${item.id})"
-                        aria-label="O'chirish">
-                    <i class="fa-solid fa-trash"></i>
-                </button>
-            </div>
-        `;
-
-        cartItemsList.appendChild(row);
-    });
-}
+  if (minus) changeQuantity(Number(minus.dataset.minus), -1);
+  if (plus) changeQuantity(Number(plus.dataset.plus), 1);
+});
 
 function toggleCart() {
-    cartModal?.classList.toggle("active");
+  const modal = document.getElementById("cart-modal");
+  if (!modal) return;
+
+  modal.style.display =
+    modal.style.display === "flex" ? "none" : "flex";
+
+  renderCart();
 }
 
+// ========================================
+// BUYURTMA
+// ========================================
+
 function openCheckout() {
-    if (cart.length === 0) {
-        alert("Avval savatchaga mahsulot qo'shing!");
-        return;
-    }
+  if (cart.length === 0) {
+    alert("Savatchangiz bo‘sh!");
+    return;
+  }
 
-    const totalPrice = cart.reduce(
-        (sum, item) => sum + item.price * item.quantity,
-        0
-    );
-
-    if (checkoutTotalPrice) {
-        checkoutTotalPrice.textContent = money(totalPrice);
-    }
-
-    cartModal?.classList.remove("active");
-    checkoutModal?.classList.add("active");
+  document.getElementById("cart-modal").style.display = "none";
+  document.getElementById("checkout-modal").style.display = "flex";
+  renderCart();
 }
 
 function closeCheckout() {
-    checkoutModal?.classList.remove("active");
+  document.getElementById("checkout-modal").style.display = "none";
 }
 
-const checkoutForm = document.getElementById("checkout-form");
+document.getElementById("checkout-form").addEventListener("submit", event => {
+  event.preventDefault();
 
-if (checkoutForm) {
-    checkoutForm.addEventListener("submit", function(event) {
-        event.preventDefault();
+  if (cart.length === 0) {
+    alert("Savatchangiz bo‘sh!");
+    return;
+  }
 
-        if (cart.length === 0) {
-            alert("Savatchangiz bo'sh!");
-            closeCheckout();
-            return;
-        }
+  const name = document.getElementById("customer-name").value.trim();
+  const phone = document.getElementById("customer-phone").value.trim();
+  const address = document.getElementById("customer-address").value.trim();
 
-        const customerName = document.getElementById("customer-name").value.trim();
-        const customerPhone = document.getElementById("customer-phone").value.trim();
-        const customerAddress = document.getElementById("customer-address").value.trim();
+  if (!name || !phone || !address) {
+    alert("Barcha maydonlarni to‘ldiring.");
+    return;
+  }
 
-        if (!customerName || !customerPhone || !customerAddress) {
-            alert("Barcha ma'lumotlarni to'ldiring!");
-            return;
-        }
+  const order = {
+    id: Date.now(),
+    customer: { name, phone, address },
+    items: cart.map(item => {
+      const product = productsData.find(p => p.id === item.id);
+      return {
+        name: product.name,
+        price: product.price,
+        quantity: item.quantity
+      };
+    }),
+    total: getCartTotal(),
+    date: new Date().toISOString()
+  };
 
-        const totalPrice = cart.reduce(
-            (sum, item) => sum + item.price * item.quantity,
-            0
-        );
+  const orders = readStorage("mebelOrders", []);
+  orders.push(order);
+  localStorage.setItem("mebelOrders", JSON.stringify(orders));
 
-        const orderItems = cart.map(item =>
-            `${item.name} — ${item.quantity} ta — ${money(item.price * item.quantity)}`
-        ).join("\n");
+  cart = [];
+  saveData();
+  renderCart();
 
-        const orderNumber = "MB-" + Date.now().toString().slice(-8);
+  document.getElementById("checkout-form").reset();
+  document.getElementById("checkout-modal").style.display = "none";
 
-        const orderMessage = `
-MEBELAR — YANGI BUYURTMA
+  alert("Buyurtmangiz ushbu brauzerda saqlandi. Rahmat!");
 
-Buyurtma raqami: ${orderNumber}
-Mijoz: ${customerName}
-Telefon: ${customerPhone}
-Manzil: ${customerAddress}
-
-MAHSULOTLAR:
-${orderItems}
-
-JAMI: ${money(totalPrice)}
-        `;
-
-        alert(
-            "BUYURTMANGIZ QABUL QILINDI!\n\n" +
-            "Buyurtma raqami: " + orderNumber +
-            "\n\nJami: " + money(totalPrice) +
-            "\n\nRahmat!"
-        );
-
-        console.log(orderMessage);
-
-        cart = [];
-        updateCartUI();
-        checkoutForm.reset();
-        closeCheckout();
-    });
-}
-
-if (cartModal) {
-    cartModal.addEventListener("click", function(event) {
-        if (event.target === cartModal) {
-            cartModal.classList.remove("active");
-        }
-    });
-}
-
-if (checkoutModal) {
-    checkoutModal.addEventListener("click", function(event) {
-        if (event.target === checkoutModal) {
-            checkoutModal.classList.remove("active");
-        }
-    });
-}
-
-document.addEventListener("keydown", function(event) {
-    if (event.key === "Escape") {
-        cartModal?.classList.remove("active");
-        checkoutModal?.classList.remove("active");
-    }
 });
 
-const burgerToggle = document.getElementById("burger-toggle");
-const navLinks = document.getElementById("nav-links");
+// ========================================
+// MOBIL MENYU
+// ========================================
 
-if (burgerToggle && navLinks) {
-    burgerToggle.addEventListener("click", function() {
-        const isOpen = navLinks.classList.toggle("mobile-active");
+const burger = document.getElementById("burger-toggle");
+const nav = document.getElementById("nav-links");
 
-        burgerToggle.classList.toggle("active", isOpen);
-        burgerToggle.setAttribute("aria-expanded", String(isOpen));
+if (burger && nav) {
+  burger.addEventListener("click", () => {
+    nav.classList.toggle("open");
+  });
+
+  nav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      nav.classList.remove("open");
     });
-
-    navLinks.querySelectorAll("a").forEach(link => {
-        link.addEventListener("click", function() {
-            navLinks.classList.remove("mobile-active");
-            burgerToggle.classList.remove("active");
-            burgerToggle.setAttribute("aria-expanded", "false");
-        });
-    });
+  });
 }
+
+// ========================================
+// BOSHLANG‘ICH ISHGA TUSHIRISH
+// ========================================
 
 renderProducts();
-updateCartUI();
-
-console.log("MebelAR tizimi muvaffaqiyatli ishga tushdi!");
-
-const revealElements = document.querySelectorAll(
-    ".categories-section, .section-title, .category-card, .products-section, .about-section, .fixed-site-footer"
-);
-
-revealElements.forEach(element => {
-    element.classList.add("reveal");
-});
-
-const revealObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            revealObserver.unobserve(entry.target);
-        }
-    });
-}, {
-    threshold: 0.12
-});
-
-revealElements.forEach(element => {
-    revealObserver.observe(element);
-});
+renderCart();
